@@ -1,0 +1,26 @@
+{
+  "name": "my-hana-fiori-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "@cap-js/hana": "^3.2.0",
+    "@sap/cds": "^10",
+    "hana": "^0.0.2"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.17.0"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-orders": "cds watch --open orders/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-ordersummary": "cds watch --open ordersummary/index.html?sap-ui-xx-viewCache=false --livereload false"
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ],
+  "sapux": [
+    "app/orders",
+    "app/ordersummary"
+  ]
+}

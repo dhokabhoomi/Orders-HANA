@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Calculation:scenario xmlns:xsi="http://w3.org" xmlns:Calculation="http://sap.com" schemaVersion="3.0" id="CV_ORDER_SUMMARY" applyPrivilegeType="NONE" dataCategory="CUBE" enforceSqlExecution="true">
+  <descriptions defaultDescription="CV_ORDER_SUMMARY"/>
+  <localVariables/>
+  <variableMappings/>
+  <dataSources>
+    <DataSource id="MYAPP_ORDERS" type="DATA_BASE_TABLE">
+      <viewAttributes allViewAttributes="true"/>
+      <resourceUri>MYAPP_ORDERS</resourceUri>
+    </DataSource>
+  </dataSources>
+  <calculationViews>
+    <calculationView xsi:type="Calculation:AggregationView" id="Aggregation_1">
+      <descriptions/>
+      <viewAttributes>
+        <viewAttribute id="CUSTOMER"/>
+        <viewAttribute id="STATUS"/>
+        <viewAttribute id="TOTAL_AMOUNT" aggregationType="sum"/>
+      </viewAttributes>
+      <calculatedViewAttributes/>
+      <input node="MYAPP_ORDERS">
+        <mapping xsi:type="Calculation:AttributeMapping" target="CUSTOMER" source="CUSTOMER"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="STATUS" source="STATUS"/>
+        <mapping xsi:type="Calculation:AttributeMapping" target="TOTAL_AMOUNT" source="AMOUNT"/>
+      </input>
+    </calculationView>
+  </calculationViews>
+  <logicalModel id="Aggregation_1">
+    <descriptions/>
+    <attributes>
+      <attribute id="CUSTOMER" order="1" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="CUSTOMER"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="CUSTOMER"/>
+      </attribute>
+      <attribute id="STATUS" order="2" displayAttribute="false" attributeHierarchyActive="false">
+        <descriptions defaultDescription="STATUS"/>
+        <keyMapping columnObjectName="Aggregation_1" columnName="STATUS"/>
+      </attribute>
+    </attributes>
+    <calculatedAttributes/>
+    <baseMeasures>
+      <measure id="TOTAL_AMOUNT" order="3" aggregationType="sum" measureType="simple">
+        <descriptions defaultDescription="TOTAL_AMOUNT"/>
+        <measureMapping columnObjectName="Aggregation_1" columnName="TOTAL_AMOUNT"/>
+      </measure>
+    </baseMeasures>
+    <calculatedMeasures/>
+    <restrictedMeasures/>
+  </logicalModel>
+  <layout>
+    <shapes>
+      <shape expanded="true" modelObjectName="Output" modelObjectNameSpace="MeasureGroup">
+        <upperLeftCorner x="40" y="85"/>
+      </shape>
+      <shape expanded="true" modelObjectName="Aggregation_1" modelObjectNameSpace="CalculationView">
+        <upperLeftCorner x="40" y="210"/>
+      </shape>
+    </shapes>
+  </layout>
+</Calculation:scenario>
